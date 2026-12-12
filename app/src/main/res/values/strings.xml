@@ -35,9 +35,10 @@
     <string name="song_info">Song info</string>
 
     <string name="permission_title">Let Krushna Music see your songs</string>
-    <string name="permission_text">The app needs access to the audio files on this phone to build your library. Nothing is uploaded anywhere.</string>
+    <string name="permission_text">The app needs access to the audio files on this phone to build your library. Nothing is uploaded anywhere.\n\nYou can also play the free songs that are already included.</string>
     <string name="permission_button">Allow access</string>
-    <string name="permission_denied">Access is needed to play your music</string>
+    <string name="permission_skip">Listen to free songs instead</string>
+    <string name="permission_denied">Access is needed to play the songs on your phone</string>
     <string name="open_settings">Open settings</string>
 
     <string name="notification_channel">Playback</string>

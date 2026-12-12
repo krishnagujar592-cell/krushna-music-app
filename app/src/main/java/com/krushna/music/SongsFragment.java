@@ -46,6 +46,7 @@ public class SongsFragment extends Fragment implements PlayerHolder.Listener {
 
     private final List<Song> visible = new ArrayList<>();
     private int mode = MODE_ALL;
+    private boolean autoFree;
     private String query = "";
 
     @Nullable
@@ -114,9 +115,18 @@ public class SongsFragment extends Fragment implements PlayerHolder.Listener {
 
         clear.setOnClickListener(v -> search.setText(""));
 
-        chipAll.setOnClickListener(v -> setMode(MODE_ALL));
-        chipFavorites.setOnClickListener(v -> setMode(MODE_FAVORITES));
-        chipFree.setOnClickListener(v -> setMode(MODE_FREE));
+        chipAll.setOnClickListener(v -> {
+            autoFree = false;
+            setMode(MODE_ALL);
+        });
+        chipFavorites.setOnClickListener(v -> {
+            autoFree = false;
+            setMode(MODE_FAVORITES);
+        });
+        chipFree.setOnClickListener(v -> {
+            autoFree = false;
+            setMode(MODE_FREE);
+        });
         chipFavorites.setOnLongClickListener(v -> {
             Dialogs.toast(requireContext(), "Your favourite songs");
             return true;
@@ -153,9 +163,16 @@ public class SongsFragment extends Fragment implements PlayerHolder.Listener {
 
     public void reload() {
         if (getContext() == null || adapter == null) return;
-        if (mode == MODE_ALL && MusicRepository.getSongs(requireContext()).isEmpty()) {
+        boolean phoneEmpty = MusicRepository.getSongs(requireContext()).isEmpty();
+        if (phoneEmpty && mode == MODE_ALL) {
             // Nothing on the phone yet: show the songs that come with the app.
             setMode(MODE_FREE);
+            autoFree = true;
+            return;
+        }
+        if (!phoneEmpty && autoFree) {
+            setMode(MODE_ALL);
+            autoFree = false;
             return;
         }
         applyFilter();

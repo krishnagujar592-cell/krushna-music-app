@@ -47,6 +47,7 @@ public class MainActivity extends AppCompatActivity implements PlayerHolder.List
     private MaterialButton permissionButton;
     private TextView permissionTitle;
     private TextView permissionText;
+    private TextView permissionSkip;
 
     private boolean askedOnce;
     private long lastLibraryLoad;
@@ -75,6 +76,7 @@ public class MainActivity extends AppCompatActivity implements PlayerHolder.List
 
         permissionOverlay = findViewById(R.id.permissionOverlay);
         permissionButton = findViewById(R.id.permissionButton);
+        permissionSkip = findViewById(R.id.permissionSkip);
         permissionTitle = permissionOverlay.findViewById(R.id.permissionTitle);
         permissionText = permissionOverlay.findViewById(R.id.permissionText);
 
@@ -105,6 +107,11 @@ public class MainActivity extends AppCompatActivity implements PlayerHolder.List
             } else {
                 requestPermissions();
             }
+        });
+
+        permissionSkip.setOnClickListener(v -> {
+            permissionOverlay.setVisibility(View.GONE);
+            refreshAll();
         });
 
         if (hasAudioPermission()) {

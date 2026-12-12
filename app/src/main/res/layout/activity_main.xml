@@ -308,6 +308,17 @@
                 android:textSize="15sp"
                 app:cornerRadius="26dp"
                 app:backgroundTint="@color/km_accent" />
+
+            <TextView
+                android:id="@+id/permissionSkip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:padding="10dp"
+                android:text="@string/permission_skip"
+                android:textColor="@color/km_accent"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium" />
         </LinearLayout>
     </FrameLayout>
 
