@@ -62,13 +62,20 @@
         android:layout_marginEnd="18dp"
         android:layout_marginTop="12dp">
 
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/filterGroup"
-            android:layout_width="wrap_content"
+        <HorizontalScrollView
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:singleSelection="true"
-            app:selectionRequired="true"
-            app:chipSpacingHorizontal="8dp">
+            android:layout_weight="1"
+            android:scrollbars="none"
+            android:overScrollMode="never">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/filterGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleSelection="true"
+                app:selectionRequired="true"
+                app:chipSpacingHorizontal="8dp">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAll"
@@ -86,12 +93,16 @@
                 android:layout_height="wrap_content"
                 android:checkable="true"
                 android:text="@string/favorites" />
-        </com.google.android.material.chip.ChipGroup>
 
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFree"
+                style="@style/KmChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="@string/free_songs" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
 
         <ImageView
             android:id="@+id/shuffleButton"

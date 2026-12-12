@@ -33,14 +33,19 @@ public class SongsFragment extends Fragment implements PlayerHolder.Listener {
     private ImageView clear;
     private Chip chipAll;
     private Chip chipFavorites;
+    private Chip chipFree;
     private View emptyState;
     private TextView emptyTitle;
     private TextView emptyHint;
     private TextView countLabel;
     private ImageView shuffle;
 
+    private static final int MODE_ALL = 0;
+    private static final int MODE_FAVORITES = 1;
+    private static final int MODE_FREE = 2;
+
     private final List<Song> visible = new ArrayList<>();
-    private boolean favoritesOnly;
+    private int mode = MODE_ALL;
     private String query = "";
 
     @Nullable
@@ -59,6 +64,7 @@ public class SongsFragment extends Fragment implements PlayerHolder.Listener {
         clear = view.findViewById(R.id.clearSearch);
         chipAll = view.findViewById(R.id.chipAll);
         chipFavorites = view.findViewById(R.id.chipFavorites);
+        chipFree = view.findViewById(R.id.chipFree);
         emptyState = view.findViewById(R.id.emptyState);
         emptyTitle = view.findViewById(R.id.emptyTitle);
         emptyHint = view.findViewById(R.id.emptyHint);
@@ -108,10 +114,15 @@ public class SongsFragment extends Fragment implements PlayerHolder.Listener {
 
         clear.setOnClickListener(v -> search.setText(""));
 
-        chipAll.setOnClickListener(v -> setFavoritesOnly(false));
-        chipFavorites.setOnClickListener(v -> setFavoritesOnly(true));
+        chipAll.setOnClickListener(v -> setMode(MODE_ALL));
+        chipFavorites.setOnClickListener(v -> setMode(MODE_FAVORITES));
+        chipFree.setOnClickListener(v -> setMode(MODE_FREE));
         chipFavorites.setOnLongClickListener(v -> {
             Dialogs.toast(requireContext(), "Your favourite songs");
+            return true;
+        });
+        chipFree.setOnLongClickListener(v -> {
+            Dialogs.freeMusicCredits(requireContext());
             return true;
         });
 
@@ -132,25 +143,32 @@ public class SongsFragment extends Fragment implements PlayerHolder.Listener {
         if (imm != null) imm.hideSoftInputFromWindow(search.getWindowToken(), 0);
     }
 
-    private void setFavoritesOnly(boolean value) {
-        favoritesOnly = value;
-        chipAll.setChecked(!value);
-        chipFavorites.setChecked(value);
+    private void setMode(int value) {
+        mode = value;
+        chipAll.setChecked(value == MODE_ALL);
+        chipFavorites.setChecked(value == MODE_FAVORITES);
+        chipFree.setChecked(value == MODE_FREE);
         applyFilter();
     }
 
     public void reload() {
         if (getContext() == null || adapter == null) return;
+        if (mode == MODE_ALL && MusicRepository.getSongs(requireContext()).isEmpty()) {
+            // Nothing on the phone yet: show the songs that come with the app.
+            setMode(MODE_FREE);
+            return;
+        }
         applyFilter();
     }
 
     private void applyFilter() {
-        List<Song> all = MusicRepository.getSongs(requireContext());
         List<Song> base;
-        if (favoritesOnly) {
+        if (mode == MODE_FAVORITES) {
             base = MusicRepository.favorites(requireContext());
+        } else if (mode == MODE_FREE) {
+            base = FreeMusicRepository.getSongs(requireContext());
         } else {
-            base = all;
+            base = MusicRepository.getSongs(requireContext());
         }
 
         String q = query.trim().toLowerCase(Locale.ROOT);
@@ -168,16 +186,21 @@ public class SongsFragment extends Fragment implements PlayerHolder.Listener {
         adapter.setSongs(visible);
         adapter.setCurrentMediaId(currentMediaId());
 
-        countLabel.setText(getString(R.string.songs_count, visible.size()));
+        countLabel.setText(mode == MODE_FREE
+                ? getString(R.string.free_count, visible.size())
+                : getString(R.string.songs_count, visible.size()));
 
         if (visible.isEmpty()) {
             emptyState.setVisibility(View.VISIBLE);
             if (!query.trim().isEmpty()) {
                 emptyTitle.setText(R.string.empty_search);
                 emptyHint.setText(R.string.search_hint);
-            } else if (favoritesOnly) {
+            } else if (mode == MODE_FAVORITES) {
                 emptyTitle.setText(R.string.empty_favorites);
-                emptyHint.setText("Tap the ♥ on a song to keep it here");
+                emptyHint.setText("Tap the \u2665 on a song to keep it here");
+            } else if (mode == MODE_FREE) {
+                emptyTitle.setText(R.string.empty_free);
+                emptyHint.setText(R.string.empty_free_hint);
             } else {
                 emptyTitle.setText(R.string.empty_songs);
                 emptyHint.setText(R.string.empty_songs_hint);

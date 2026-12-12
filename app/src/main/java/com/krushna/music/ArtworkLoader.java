@@ -65,6 +65,9 @@ public final class ArtworkLoader {
     }
 
     public static Bitmap read(Context context, Song song, int reqSize) {
+        if (song.isBundled()) {
+            return readBundled(context, song, reqSize);
+        }
         Bitmap bitmap = null;
         try {
             Uri art = ContentUris.withAppendedId(
@@ -87,6 +90,22 @@ public final class ArtworkLoader {
             }
         }
         return bitmap;
+    }
+
+    private static Bitmap readBundled(Context context, Song song, int reqSize) {
+        if (song.coverAsset != null && !song.coverAsset.isEmpty()) {
+            try {
+                java.io.InputStream in = context.getAssets().open(song.coverAsset);
+                java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+                byte[] chunk = new byte[8192];
+                int read;
+                while ((read = in.read(chunk)) > 0) buffer.write(chunk, 0, read);
+                in.close();
+                return decodeBytes(buffer.toByteArray(), reqSize);
+            } catch (Exception ignored) {
+            }
+        }
+        return null;
     }
 
     private static Bitmap decodeStream(ContentResolver resolver, Uri uri, int reqSize) {

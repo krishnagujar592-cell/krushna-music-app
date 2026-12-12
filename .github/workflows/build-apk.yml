@@ -46,24 +46,24 @@ jobs:
 
           gradle assembleRelease --no-daemon
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/Krushna-Music-v1.0.apk
-          ls -lh dist/Krushna-Music-v1.0.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/Krushna-Music-v1.1.apk
+          ls -lh dist/Krushna-Music-v1.1.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Krushna-Music-v1.0
-          path: dist/Krushna-Music-v1.0.apk
+          name: Krushna-Music-v1.1
+          path: dist/Krushna-Music-v1.1.apk
 
-      - name: Publish APK to GitHub Release v1.0
+      - name: Publish APK to GitHub Release v1.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0 >/dev/null 2>&1; then
-            gh release upload v1.0 dist/Krushna-Music-v1.0.apk --clobber
+          if gh release view v1.1 >/dev/null 2>&1; then
+            gh release upload v1.1 dist/Krushna-Music-v1.1.apk --clobber
           else
-            gh release create v1.0 dist/Krushna-Music-v1.0.apk \
+            gh release create v1.1 dist/Krushna-Music-v1.1.apk \
               --target "${{ github.sha }}" \
-              --title "Krushna Music v1.0" \
-              --notes "Offline music player with background playback, notification controls, playlists, favourites, folder browsing, equalizer and sleep timer. Made by Krushna Narayan Gujar Patil."
+              --title "Krushna Music v1.1" \
+              --notes "Offline music player with free bundled songs (Marathi, Hindi, Tamil, English), background playback, notification controls, playlists, favourites, folder browsing, equalizer and sleep timer. Made by Krushna Narayan Gujar Patil."
           fi

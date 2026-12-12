@@ -1,0 +1,155 @@
+[
+ {
+  "file": "m01.mp3",
+  "title": "Mogara Phulala",
+  "artist": "Traditional Abhang",
+  "album": "Pasayadaan",
+  "language": "Marathi",
+  "duration": 355814,
+  "cover": "covers/marathi.png"
+ },
+ {
+  "file": "m02.mp3",
+  "title": "Runuzunu Runuzunu Re Bhramara",
+  "artist": "Traditional Abhang",
+  "album": "Pasayadaan",
+  "language": "Marathi",
+  "duration": 485042,
+  "cover": "covers/marathi.png"
+ },
+ {
+  "file": "m03.mp3",
+  "title": "Aaji Soniyacha Dinu",
+  "artist": "Traditional Abhang",
+  "album": "Pasayadaan",
+  "language": "Marathi",
+  "duration": 403304,
+  "cover": "covers/marathi.png"
+ },
+ {
+  "file": "m04.mp3",
+  "title": "Gunj Pritiche",
+  "artist": "Nitinkumar Kawale",
+  "album": "Gunj Pritiche",
+  "language": "Marathi",
+  "duration": 296359,
+  "cover": "covers/marathi.png"
+ },
+ {
+  "file": "m05.mp3",
+  "title": "Sur Jo Harawala",
+  "artist": "Nitinkumar Kawale",
+  "album": "Gunj Pritiche",
+  "language": "Marathi",
+  "duration": 307540,
+  "cover": "covers/marathi.png"
+ },
+ {
+  "file": "m06.mp3",
+  "title": "Shama Gheuni Murli Manohar",
+  "artist": "Ram Chitalkar",
+  "album": "Natya Sangeet 78 rpm",
+  "language": "Marathi",
+  "duration": 184340,
+  "cover": "covers/marathi.png"
+ },
+ {
+  "file": "m07.mp3",
+  "title": "Prabhuvar Natavisi",
+  "artist": "Ram Chitalkar",
+  "album": "Natya Sangeet 78 rpm",
+  "language": "Marathi",
+  "duration": 193370,
+  "cover": "covers/marathi.png"
+ },
+ {
+  "file": "h01.mp3",
+  "title": "Sab Kuchh Lutake",
+  "artist": "Mohammed Rafi",
+  "album": "Vintage Hindi Film Songs",
+  "language": "Hindi",
+  "duration": 165212,
+  "cover": "covers/hindi.png"
+ },
+ {
+  "file": "h02.mp3",
+  "title": "Koi Dhun Zindagi Ki",
+  "artist": "Mukesh",
+  "album": "Vintage Hindi Film Songs",
+  "language": "Hindi",
+  "duration": 212199,
+  "cover": "covers/hindi.png"
+ },
+ {
+  "file": "h03.mp3",
+  "title": "Aji Piyar Se Munh Na Modna",
+  "artist": "Geeta Roy & Chitalkar",
+  "album": "Vintage Hindi Film Songs",
+  "language": "Hindi",
+  "duration": 204147,
+  "cover": "covers/hindi.png"
+ },
+ {
+  "file": "h04.mp3",
+  "title": "Diwali Ki Raat",
+  "artist": "Suraiya",
+  "album": "Vintage Hindi Film Songs",
+  "language": "Hindi",
+  "duration": 186892,
+  "cover": "covers/hindi.png"
+ },
+ {
+  "file": "t01.mp3",
+  "title": "Pazhani Pazhani Endru",
+  "artist": "K. B. Sundarambal",
+  "album": "Carnatic 78 rpm",
+  "language": "Tamil",
+  "duration": 368936,
+  "cover": "covers/tamil.png"
+ },
+ {
+  "file": "t02.mp3",
+  "title": "Brocheva Arevarura",
+  "artist": "M. S. Subbulakshmi",
+  "album": "Carnatic 78 rpm",
+  "language": "Tamil",
+  "duration": 316865,
+  "cover": "covers/tamil.png"
+ },
+ {
+  "file": "e01.mp3",
+  "title": "Maple Leaf Rag",
+  "artist": "Scott Joplin",
+  "album": "Ragtime & Early Jazz",
+  "language": "English",
+  "duration": 114600,
+  "cover": "covers/english.png"
+ },
+ {
+  "file": "e02.mp3",
+  "title": "The Entertainer",
+  "artist": "Scott Joplin",
+  "album": "Ragtime & Early Jazz",
+  "language": "English",
+  "duration": 214166,
+  "cover": "covers/english.png"
+ },
+ {
+  "file": "e03.mp3",
+  "title": "Livery Stable Blues",
+  "artist": "Original Dixieland Jass Band",
+  "album": "Ragtime & Early Jazz",
+  "language": "English",
+  "duration": 184320,
+  "cover": "covers/english.png"
+ },
+ {
+  "file": "e04.mp3",
+  "title": "Broadway Rose",
+  "artist": "Harry Raderman's Jazz Orchestra",
+  "album": "Ragtime & Early Jazz",
+  "language": "English",
+  "duration": 222539,
+  "cover": "covers/english.png"
+ }
+]

@@ -92,7 +92,9 @@ public final class Dialogs {
                 + "Album: " + song.album + "\n\n"
                 + "Folder: " + song.folderName + "\n\n"
                 + "Length: " + Ui.time(song.duration) + "\n\n"
-                + "File: " + (song.path.isEmpty() ? "—" : new File(song.path).getName());
+                + "File: " + (song.isBundled()
+                        ? "Included with the app"
+                        : (song.path.isEmpty() ? "\u2014" : new File(song.path).getName()));
         new AlertDialog.Builder(context)
                 .setTitle(R.string.song_info)
                 .setMessage(text)
@@ -109,6 +111,22 @@ public final class Dialogs {
                     if (onConfirm != null) onConfirm.run();
                 })
                 .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    public static void freeMusicCredits(Context context) {
+        String text = "These songs are packed inside the app, so they play without internet.\n\n"
+                + "\u2022 Marathi abhangs \u2014 Pasayadaan (SUVRATSUT, CC BY-ND 3.0)\n"
+                + "\u2022 Gunj Pritiche \u2014 Nitinkumar Kawale (public domain)\n"
+                + "\u2022 Natya Sangeet \u2014 Ram Chitalkar, Rainbow Record (public domain, Suresh Chandvankar)\n"
+                + "\u2022 Hindi film songs 1948\u201349 \u2014 VintageSense Indian Music Collection (CC BY-NC-ND 3.0)\n"
+                + "\u2022 Tamil \u2014 K. B. Sundarambal, M. S. Subbulakshmi (78 rpm, public domain)\n"
+                + "\u2022 English \u2014 Scott Joplin, Original Dixieland Jass Band, Harry Raderman (public domain)\n\n"
+                + "All recordings come from archive.org. Your own songs are never uploaded anywhere.";
+        new AlertDialog.Builder(context)
+                .setTitle("Free songs")
+                .setMessage(text)
+                .setPositiveButton(android.R.string.ok, null)
                 .show();
     }
 

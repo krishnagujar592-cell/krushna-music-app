@@ -148,13 +148,14 @@ public final class MusicRepository {
         for (Song s : getSongs(context)) {
             if (s.id == id) return s;
         }
-        return null;
+        return FreeMusicRepository.find(context, id);
     }
 
     /** Songs for a list of ids, keeping the order of the ids. */
     public static List<Song> byIds(Context context, List<Long> ids) {
         Map<Long, Song> map = new LinkedHashMap<>();
         for (Song s : getSongs(context)) map.put(s.id, s);
+        for (Song s : FreeMusicRepository.getSongs(context)) map.put(s.id, s);
         List<Song> out = new ArrayList<>();
         for (Long id : ids) {
             if (id == null) continue;
@@ -168,6 +169,9 @@ public final class MusicRepository {
         Set<Long> ids = new HashSet<>(Prefs.favorites(context));
         List<Song> out = new ArrayList<>();
         for (Song s : getSongs(context)) {
+            if (ids.contains(s.id)) out.add(s);
+        }
+        for (Song s : FreeMusicRepository.getSongs(context)) {
             if (ids.contains(s.id)) out.add(s);
         }
         return out;

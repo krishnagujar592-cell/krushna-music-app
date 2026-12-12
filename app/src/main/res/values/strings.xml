@@ -22,6 +22,10 @@
     <string name="empty_search">Nothing matches your search</string>
 
     <string name="favorites">Favourites</string>
+    <string name="free_songs">Free songs</string>
+    <string name="free_count">%1$d free songs \u00b7 included, works offline</string>
+    <string name="empty_free">No free songs</string>
+    <string name="empty_free_hint">Free songs are packed inside the app</string>
     <string name="new_playlist">New playlist</string>
     <string name="playlist_name_hint">Playlist name</string>
     <string name="create">Create</string>
