@@ -76,7 +76,8 @@ public class SongsFragment extends Fragment implements PlayerHolder.Listener {
             @Override
             public void onMoreClicked(View anchor, int position) {
                 if (position < 0 || position >= visible.size() || getActivity() == null) return;
-                SongMenu.show(requireActivity(), anchor, visible.get(position), null, this::reload);
+                SongMenu.show(requireActivity(), anchor, visible.get(position), null,
+                        SongsFragment.this::reload);
             }
         }, 52);
         listView.setAdapter(adapter);
