@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/km_np_bg">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:paddingBottom="26dp">
+
+            <!-- Top bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/npBack"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/km_icon_circle"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_back"
+                    app:tint="@color/km_text"
+                    android:contentDescription="@string/now_playing" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/now_playing"
+                    android:textColor="@color/km_text2"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.18"
+                    android:textAllCaps="true"
+                    android:fontFamily="sans-serif-medium" />
+
+                <ImageView
+                    android:id="@+id/npQueue"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/km_icon_circle"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_queue"
+                    app:tint="@color/km_text"
+                    android:contentDescription="@string/up_next" />
+            </LinearLayout>
+
+            <!-- Cover -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:elevation="16dp">
+
+                <com.krushna.music.SquareImageView
+                    android:id="@+id/npArt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scaleType="centerCrop"
+                    android:background="@drawable/km_art_big_round"
+                    android:clipToOutline="true"
+                    android:src="@drawable/km_cover"
+                    android:contentDescription="@string/now_playing" />
+            </FrameLayout>
+
+            <!-- Titles -->
+            <TextView
+                android:id="@+id/npTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:textColor="@color/km_text"
+                android:textSize="23sp"
+                android:fontFamily="sans-serif-black" />
+
+            <TextView
+                android:id="@+id/npArtist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:textColor="@color/km_text2"
+                android:textSize="14sp" />
+
+            <!-- Seek -->
+            <SeekBar
+                android:id="@+id/npSeek"
+                style="@style/KmSeekBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/npElapsed"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="0:00"
+                    android:textColor="@color/km_text2"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/npTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0:00"
+                    android:textColor="@color/km_text2"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Main controls -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/npShuffle"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/km_icon_circle"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_shuffle"
+                    app:tint="@color/km_text2"
+                    android:contentDescription="@string/shuffle_all" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:id="@+id/npPrev"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/km_icon_circle"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_skip_prev"
+                    app:tint="@color/km_text"
+                    android:contentDescription="@string/now_playing" />
+
+                <ImageView
+                    android:id="@+id/npPlay"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
+                    android:background="@drawable/km_play_circle"
+                    android:padding="22dp"
+                    android:src="@drawable/ic_play"
+                    app:tint="#FFFFFF"
+                    android:contentDescription="@string/now_playing" />
+
+                <ImageView
+                    android:id="@+id/npNext"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/km_icon_circle"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_skip_next"
+                    app:tint="@color/km_text"
+                    android:contentDescription="@string/now_playing" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:id="@+id/npRepeat"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/km_icon_circle"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_repeat"
+                    app:tint="@color/km_text2"
+                    android:contentDescription="@string/now_playing" />
+            </LinearLayout>
+
+            <!-- Secondary controls -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <LinearLayout
+                    android:id="@+id/npFavorite"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <ImageView
+                        android:id="@+id/npFavoriteIcon"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/km_icon_circle"
+                        android:padding="11dp"
+                        android:src="@drawable/ic_heart_outline"
+                        app:tint="@color/km_text2"
+                        android:contentDescription="@string/favorite" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/favorite"
+                        android:textColor="@color/km_text2"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/npEqualizer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <ImageView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/km_icon_circle"
+                        android:padding="11dp"
+                        android:src="@drawable/ic_equalizer"
+                        app:tint="@color/km_text2"
+                        android:contentDescription="@string/equalizer" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/equalizer"
+                        android:textColor="@color/km_text2"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/npSleep"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <ImageView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/km_icon_circle"
+                        android:padding="11dp"
+                        android:src="@drawable/ic_timer"
+                        app:tint="@color/km_text2"
+                        android:contentDescription="@string/sleep_timer" />
+
+                    <TextView
+                        android:id="@+id/npSleepLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/sleep_timer"
+                        android:textColor="@color/km_text2"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/npSleepStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textColor="@color/km_accent"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>

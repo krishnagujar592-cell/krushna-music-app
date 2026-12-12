@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="km_bg">#08070F</color>
+    <color name="km_bg2">#0D0B18</color>
+    <color name="km_surface">#131021</color>
+    <color name="km_card">#1A1630</color>
+    <color name="km_card_hi">#241E42</color>
+    <color name="km_stroke">#2C2547</color>
+    <color name="km_stroke_hi">#4A3B78</color>
+    <color name="km_text">#F5F2FF</color>
+    <color name="km_text2">#A79FC4</color>
+    <color name="km_accent">#A855F7</color>
+    <color name="km_accent2">#FF6B8B</color>
+    <color name="km_accent3">#38BDF8</color>
+    <color name="km_green">#4ADE80</color>
+    <color name="km_red">#FF5C6C</color>
+    <color name="km_transparent">#00000000</color>
+    <color name="km_scrim">#CC08070F</color>
+    <color name="km_glass">#22FFFFFF</color>
+    <color name="km_glass_hi">#33FFFFFF</color>
+    <color name="km_nav_bg">#ED0D0B18</color>
+    <color name="km_dialog_bg">#1A1630</color>
+</resources>

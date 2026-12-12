@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.KrushnaMusic" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/km_accent</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/km_card_hi</item>
+        <item name="colorOnPrimaryContainer">@color/km_text</item>
+        <item name="colorSecondary">@color/km_accent2</item>
+        <item name="colorOnSecondary">#1A0710</item>
+        <item name="colorTertiary">@color/km_accent3</item>
+        <item name="colorSurface">@color/km_surface</item>
+        <item name="colorOnSurface">@color/km_text</item>
+        <item name="colorSurfaceVariant">@color/km_card</item>
+        <item name="colorOnSurfaceVariant">@color/km_text2</item>
+        <item name="android:colorBackground">@color/km_bg</item>
+        <item name="android:windowBackground">@drawable/km_bg_mesh</item>
+        <item name="android:statusBarColor">@color/km_bg</item>
+        <item name="android:navigationBarColor">@color/km_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:textColorPrimary">@color/km_text</item>
+        <item name="android:textColorSecondary">@color/km_text2</item>
+        <item name="materialAlertDialogTheme">@style/KmDialog</item>
+        <item name="bottomSheetDialogTheme">@style/KmSheet</item>
+    </style>
+
+    <style name="KmDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/km_dialog_bg</item>
+        <item name="colorOnSurface">@color/km_text</item>
+        <item name="shapeAppearanceMediumComponent">@style/KmDialogShape</item>
+    </style>
+
+    <style name="KmDialogShape" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">26dp</item>
+    </style>
+
+    <style name="KmSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="colorSurface">@color/km_dialog_bg</item>
+        <item name="colorOnSurface">@color/km_text</item>
+    </style>
+
+    <style name="KmText.Title" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textColor">@color/km_text</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="KmText.SongTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/km_text</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="KmText.SongSub" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/km_text2</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="KmChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/km_chip_bg</item>
+        <item name="android:textColor">@color/km_chip_text</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipStrokeColor">@color/km_stroke</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+    </style>
+
+    <style name="KmSeekBar" parent="Widget.AppCompat.SeekBar">
+        <item name="android:progressDrawable">@drawable/km_seek_progress</item>
+        <item name="android:thumb">@drawable/km_seek_thumb</item>
+        <item name="android:splitTrack">false</item>
+        <item name="android:minHeight">4dp</item>
+        <item name="android:maxHeight">4dp</item>
+        <item name="android:thumbOffset">8dp</item>
+    </style>
+
+    <style name="KmChipSmall" parent="Widget.Material3.Chip.Assist">
+        <item name="chipBackgroundColor">@color/km_chip_bg</item>
+        <item name="android:textColor">@color/km_chip_text</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipStrokeColor">@color/km_stroke</item>
+        <item name="chipMinHeight">38dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="chipCornerRadius">19dp</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+    </style>
+
+</resources>
